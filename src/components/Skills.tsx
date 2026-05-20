@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Cpu, Server, Layers, Chrome } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SkillItem {
   name: string;
@@ -9,56 +10,62 @@ interface SkillItem {
 }
 
 export default function Skills() {
+  const { language } = useLanguage();
   const [activeTab, setActiveTab] = useState<'frontend' | 'backend' | 'design' | 'business'>('frontend');
 
   const skillCategories = {
     frontend: {
-      title: 'Frontend & UI Core',
+      title: language === 'TH' ? 'ส่วนหน้าเว็บไซต์ (Frontend)' : 'Frontend & UI Core',
       icon: Chrome,
-      description: 'Building modern user interfaces with high performance, elegant responsiveness, and complete type safety.',
+      description: language === 'TH' 
+        ? 'ออกแบบและพัฒนาหน้าเว็บไซต์ที่ตอบสนองดีเยี่ยมและใช้งานง่ายบนทุกอุปกรณ์'
+        : 'Designing clean, responsive web layouts with modern user experiences.',
       skills: [
-        { name: 'React.js / Next.js', level: 85, description: 'Client-side reactive states and server rendering structures.' },
-        { name: 'TypeScript', level: 80, description: 'Strict typing standards to protect application runtime builds.' },
-        { name: 'JavaScript (ES6+)', level: 85, description: 'Asynchronous control, DOM management, and core interaction loops.' },
-        { name: 'Tailwind CSS', level: 90, description: 'Modern fluid styling, quick visual spacing, and beautiful configurations.' },
-        { name: 'HTML5 & CSS3', level: 90, description: 'Semantic page hierarchy, standard layouts, and custom keyframes.' },
-        { name: 'Responsive design', level: 95, description: 'Fluid styles adapting seamlessly to desktop displays and mobile phones.' }
+        { name: 'React.js / Next.js', level: 85, description: language === 'TH' ? 'พัฒนาเว็บบอร์ด โครงสร้างเว็บเพจ และเขียนเว็บพอร์ทัล' : 'Reactive states and user layout routing structure.' },
+        { name: 'TypeScript', level: 80, description: language === 'TH' ? 'ช่วยให้โค้ดมีความปลอดภัย ลุยงานโค้ดระบบไม่มีบั๊กกวนใจ' : 'Type safety standards preventing unexpected runtime mistakes.' },
+        { name: 'Tailwind CSS', level: 90, description: language === 'TH' ? 'รังสรรค์ดีไซน์และระยะห่างระดับเม็ดพิกเซลดั่งใจด้วยโค้ดคลีน' : 'Fluid styling, customizable color schemes, and swift paddings.' },
+        { name: 'HTML5 & CSS3', level: 90, description: language === 'TH' ? 'สร้างโครงหน้าเพจมาตรฐานร่วมกับแอนิเมชันเอฟเฟ็กต์ขั้นสูง' : 'Semantic document tree paired with modern layouts.' },
+        { name: 'Responsive Design', level: 95, description: language === 'TH' ? 'จัดเรียงโครงหน้าจอให้สวยงามและพร้อมใช้บนมือถือทุกรุ่น' : 'Polishing interface layouts to look superb across all devices.' }
       ]
     },
     backend: {
-      title: 'Backend & Data Services',
+      title: language === 'TH' ? 'ฐานข้อมูลและระบบหลังบ้าน' : 'Database & Local Dev',
       icon: Server,
-      description: 'Handling relational schemas, type-safe data pipelines, local processes, and system connections.',
+      description: language === 'TH'
+        ? 'ตรวจสอบและรันฐานข้อมูล เชื่อมโยงความสัมพันธ์ และแบ็กอัปข้อมูลเป็นระเบียบ'
+        : 'Managing relational databases, local servers, and structured query backups.',
       skills: [
-        { name: 'Prisma ORM', level: 80, description: 'Type-safe database interaction paradigms and migration models.' },
-        { name: 'MySQL Database', level: 75, description: 'Relational layouts, primary/foreign key connections, and direct querying.' },
-        { name: 'XAMPP Local Server', level: 85, description: 'Local dev hosting using integrated Apache frameworks and MySQL ports.' },
-        { name: 'phpMyAdmin Tools', level: 85, description: 'Visual tools to browse tables, run scripts, and manage exports.' },
-        { name: 'Git & GitHub', level: 80, description: 'Version organization, clear pull requests, and multi-file tracking.' },
-        { name: 'RESTful API Routes', level: 75, description: 'Simple handler controllers serving neat relational JSON responses.' }
+        { name: 'Prisma ORM', level: 80, description: language === 'TH' ? 'ตัวกลางช่วยดึงข้อมูลจาก SQL ด้วยภาษาแบบโมเดิร์นคลีน' : 'TypeScript-based database bridge and lightweight schema controllers.' },
+        { name: 'MySQL Database', level: 75, description: language === 'TH' ? 'ออกแบบความสัมพันธ์ตาราง เก็บข้อมูลปลอดภัย ค้นหาข้อมูลได้ไว' : 'Structured query setups, relational key linkages, and indexing.' },
+        { name: 'XAMPP Local Server', level: 85, description: language === 'TH' ? 'รันตัวเซิร์ฟเวอร์จำลองบนเครื่องเพื่อจำลองการเทสและทำงานส่ง' : 'Locally running Apache server ports and database hosts.' },
+        { name: 'phpMyAdmin Tools', level: 85, description: language === 'TH' ? 'หน้าเว็บตรวจสอบตาราง จัดตรรกะข้อมูล และแบ็กอัปยอดฮิต' : 'Graphical SQL dashboard to browse rows and manage backups.' },
+        { name: 'Git & GitHub', level: 80, description: language === 'TH' ? 'ควบคุมประวัติการพัฒนา คลังโค้ด พร้อมส่งงานพอร์ตฟอลิโอ' : 'Local git history, clean pull requests, and online repositories.' }
       ]
     },
     design: {
-      title: 'UI/UX & Creative Tools',
+      title: language === 'TH' ? 'เครื่องมือดีไซน์ภาพลักษณ์' : 'Creative Design & UI',
       icon: Layers,
-      description: 'Refining pixel-perfect visual designs, prototyping flows, and crafting eye-friendly assets.',
+      description: language === 'TH'
+        ? 'ออกแบบสื่อแบนเนอร์ ภาพต้นแบบแอปพลิเคชัน และชุดสีสำหรับงานไอที'
+        : 'Crafting engaging visuals, pairing typography, and designing mockups.',
       skills: [
-        { name: 'UI/UX Concepts', level: 80, description: 'Color harmony, readable text styles, and pleasant interaction margins.' },
-        { name: 'Canva Design', level: 85, description: 'Fast marketing layouts, social banners, and informational cards.' },
-        { name: 'Adobe XD / Figma', level: 75, description: 'High-fidelity wireframes and prototype mockups.' },
-        { name: 'Adobe Photoshop', level: 80, description: 'Raster graphics editing, background optimization, and asset touchups.' },
-        { name: 'Adobe Illustrator', level: 70, description: 'Scalable vector drawings, branding emblems, and custom visuals.' }
+        { name: 'UI/UX Principles', level: 80, description: language === 'TH' ? 'จับคู่ชุดสีที่สบายตา วางปุ่มเหมาะสม ให้คนเข้าใช้งานได้สมบูรณ์' : 'Familiar with user habits, accessibility colors, and modern grids.' },
+        { name: 'Canva Design', level: 85, description: language === 'TH' ? 'ทำสไลด์ชิ้นงานสวยๆ ดีไซน์พรีเซนต์เพื่ออวยยอดแชร์และโซเชียล' : 'Fast visual boards, graphic layouts, and client presentations.' },
+        { name: 'Adobe Photoshop', level: 80, description: language === 'TH' ? 'ลบภาพพื้นหลัง รีทัชแสง สเกลขนาด และสร้างความคมชัดของหน้าตา' : 'Image editing, backdrop transparent cleaning, and asset optimization.' },
+        { name: 'Figma Prototyping', level: 75, description: language === 'TH' ? 'วางหน้าแอปพลิเคชันอย่างราบรื่นให้ได้ภาพรวมก่อนโค้ดดิ้ง' : 'Conceptual wireframing and clickable screen mockups.' }
       ]
     },
     business: {
-      title: 'Business Computing & Collaboration',
+      title: language === 'TH' ? 'งานสนับสนุนและคอมพิวเตอร์เพื่อธุรกิจ' : 'Support & Business Computing',
       icon: Cpu,
-      description: 'Aligning business workflows, understanding customer targets, and collaborating in fast sprints.',
+      description: language === 'TH'
+        ? 'วิเคราะห์ความต้องการขององค์กร จัดการงานคอมพิวเตอร์ และซัพพอร์ตระบบเอกสาร'
+        : 'Combining business workflows, workspace helpdesk diagnostics, and computer troubleshooting.',
       skills: [
-        { name: 'Business Analysis', level: 85, description: 'Mapping business procedures into organized software guidelines.' },
-        { name: 'Clear Communication', level: 90, description: 'Bridging non-technical requests and actual code targets elegantly.' },
-        { name: 'Requirements Gathering', level: 85, description: 'Documenting user requirements into direct development checklists.' },
-        { name: 'Speedy Fast Learning', level: 95, description: 'Accelerated study of open-source models, libraries, and frameworks.' }
+        { name: 'Business Computing', level: 85, description: language === 'TH' ? 'ประยุกต์เป้าหมายทิศทางขององค์กรให้ออกมาเป็นโครงระบบงาน' : 'Structuring office procedures into friendly development schedules.' },
+        { name: 'General IT Helpdesk', level: 90, description: language === 'TH' ? 'สื่อสารอย่างเป็นมิตร อธิบายปัญหาและเทคนิคยากๆ ให้คนทั่วไปเข้าใจง่าย' : 'Helpful, warm communication to explain and repair users issues.' },
+        { name: 'Technical Diagnostics', level: 85, description: language === 'TH' ? 'ค้นหาสาเหตุอาการคอมช้า โปรแกรมเด้ง และช่วยวิเคราะห์ปัญหาตรงจุด' : 'Investigating slow PCs, updating drivers, and maintaining systems.' },
+        { name: 'Fast Technical Adaptation', level: 95, description: language === 'TH' ? 'เรียนรู้คลาวด์ แพลตฟอร์มบริการ หรือฮาร์ดแวร์ใหม่ๆ ได้รวดเร็วสุดยอด' : 'Adopting modern software solutions to manage user queries efficiently.' }
       ]
     }
   };
@@ -66,24 +73,30 @@ export default function Skills() {
   const localArchitectureParts = [
     {
       id: 'frontend',
-      title: '1. React & Tailwind UI',
-      role: 'Client Interface',
-      tech: 'Next.js Router, Framer Motion',
-      desc: 'Renders reactive client environments where users browse projects and message forms with smooth, responsive visual feedback.',
+      title: language === 'TH' ? '1. ส่วนอินเตอร์เฟส React' : '1. React Interface',
+      role: language === 'TH' ? 'แสดงผลหน้าเว็บ' : 'Client Interface',
+      tech: 'Next.js / Tailwind',
+      desc: language === 'TH' 
+        ? 'หน้าเว็บแสดงผลงานและแบบฟอร์มติดต่อกลับแบบลื่นไหล'
+        : 'Displays highlights and forms on a responsive page.',
     },
     {
       id: 'prisma',
-      title: '2. Prisma ORM Bridge',
-      role: 'Type-Safe Queries',
-      tech: 'Client Model Queries',
-      desc: 'Translates high-level TypeScript objects into standard relational SQL parameters to protect against common query errors.',
+      title: language === 'TH' ? '2. ดึงข้อมูลด้วย Prisma' : '2. Query Engine Bridge',
+      role: language === 'TH' ? 'ตัวเชื่อมข้อมูลไอที' : 'Database Connection',
+      tech: 'Prisma ORM Tool',
+      desc: language === 'TH' 
+        ? 'ช่วยเชื่อมต่อและจัดการรูปแบบคิวรีข้อมูลป้องกันข้อผิดพลาด'
+        : 'Translates variables into stable and safe query pipelines.',
     },
     {
       id: 'xampp',
-      title: '3. Local MySQL Database',
-      role: 'Data Services',
-      tech: 'XAMPP, phpMyAdmin',
-      desc: 'Stores and coordinates app records locally. Easily inspected via phpMyAdmin during frontend prototyping sprints.',
+      title: language === 'TH' ? '3. ฐานข้อมูลวิทยานิยม' : '3. Local SQL Server',
+      role: language === 'TH' ? 'ระบบรันฐานคลัง' : 'Data Services Host',
+      tech: 'XAMPP / MySQL',
+      desc: language === 'TH' 
+        ? 'ระบบบันทึกและจัดการตารางฐานข้อมูล MySQL ในเครื่องจำลอง'
+        : 'Organizes relational rows locally, managed via phpMyAdmin.',
     }
   ];
 
@@ -101,7 +114,7 @@ export default function Skills() {
             className="inline-flex items-center space-x-2 text-[#C28C81] font-mono text-xs uppercase tracking-widest bg-[#FAF2F0] px-3 py-1 rounded-full border border-[#E5C9C3] shadow-sm"
           >
             <Cpu className="w-3.5 h-3.5" />
-            <span>Abilities Grid</span>
+            <span>{language === 'TH' ? 'ทักษะ & ความสามารถ' : 'Abilities Grid'}</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -110,7 +123,7 @@ export default function Skills() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#2C1E38] tracking-tight"
           >
-            Core Stack & Expertise
+            Skills & Expertise
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -119,7 +132,9 @@ export default function Skills() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-3 text-[#2C1E38]/70 max-w-xl text-xs sm:text-sm font-sans leading-relaxed"
           >
-            Explore my skill taxonomy. I categorize my expertise across frontend frameworks, local databases, creative UI layouts, and business analysis metrics.
+            {language === 'TH'
+              ? 'สำรวจทักษะและความสามารถในการทำงานของผม แบ่งตามกลุ่มงานเพื่อความเข้าใจง่าย'
+              : 'Overview of my key skills. Click each tab to switch between helpdesk support, databases, design, and business admin.'}
           </motion.p>
         </div>
 
@@ -176,7 +191,7 @@ export default function Skills() {
                     </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-[#E5C9C3]/70 font-mono text-[10px] text-[#C28C81] leading-relaxed">
-                    <span>* Convergence of tech & clean digital layout structure.</span>
+                    <span>{language === 'TH' ? '* ทักษะซัพพอร์ตควบคู่ระบบเวิร์กเพรสเทคโนโลยี' : '* Dynamic workspace support & technology logic.'}</span>
                   </div>
                 </div>
 
@@ -232,13 +247,15 @@ export default function Skills() {
             {/* Diagram Title & Explanation */}
             <div className="lg:col-span-4 space-y-3">
               <span className="text-[9px] font-mono tracking-widest text-[#C28C81] font-bold uppercase bg-white px-2 py-0.5 rounded border border-[#E5C9C3] shadow-sm">
-                Data Integration
+                {language === 'TH' ? 'โครงข่ายคอมพิวเตอร์และเว็บ' : 'Database Deployment & Setup'}
               </span>
               <h3 className="font-display font-medium text-lg text-[#2C1E38]">
-                Relational Stack Flow
+                {language === 'TH' ? 'แผนผังจำลองระบบไอที' : 'Relational Development Stack'}
               </h3>
               <p className="text-xs text-[#2C1E38]/70 font-sans leading-relaxed">
-                A streamlined visualization representing the continuous query lifecycle from the React viewport templates directly down to local MySQL tables.
+                {language === 'TH'
+                  ? 'มุมมองจำลองระบบการไหลเวียนของโปรเจกต์ตั้งแต่ส่วนหน้าบ้านของอุปกรณ์ผู้ใช้ ไปจนถึงระบบจัดโครงสร้างข้อมูล และเก็บในฐานข้อมูล MySQL'
+                  : 'An easy diagram mapping out the flow of data elements between standard local servers, type safety schemas, and user interfaces.'}
               </p>
             </div>
 

@@ -1,70 +1,96 @@
 import { motion } from 'motion/react';
 import { User, GraduationCap, MapPin, Award, Calendar, Music, Film, Plane, BookOpen, Gamepad2, Code, Database, Sparkles, Smile } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function About() {
+  const { language } = useLanguage();
+
   const stats = [
-    { label: 'Degree', value: 'B.B.A. (Digital Technology)', icon: GraduationCap },
-    { label: 'GPA', value: '3.14 / 4.00', icon: Award },
-    { label: 'Graduation', value: 'Class of 2025', icon: Calendar },
-    { label: 'Location', value: 'Udon Thani, Thailand', icon: MapPin },
+    { 
+      label: language === 'TH' ? 'ระดับการศึกษา' : 'Degree', 
+      value: language === 'TH' ? 'บธ.บ. (เทคโนโลยีดิจิทัล)' : 'B.B.A. (Digital Technology)', 
+      icon: GraduationCap 
+    },
+    { 
+      label: language === 'TH' ? 'เกรดเฉลี่ย' : 'GPA', 
+      value: '3.14 / 4.00', 
+      icon: Award 
+    },
+    { 
+      label: language === 'TH' ? 'ปีที่จบ' : 'Graduation', 
+      value: language === 'TH' ? 'ปีการศึกษา 2568' : 'Class of 2025', 
+      icon: Calendar 
+    },
+    { 
+      label: language === 'TH' ? 'ที่อยู่ปัจจุบัน' : 'Location', 
+      value: language === 'TH' ? 'อุดรธานี, ประเทศไทย' : 'Udon Thani, Thailand', 
+      icon: MapPin 
+    },
   ];
 
   const corePillars = [
     {
-      title: 'Modern Frontend Development',
-      desc: 'Developing lightning-fast React & Next.js client systems built on top of robust, type-safe TypeScript templates.',
-      icon: Code,
+      title: language === 'TH' ? 'งานเทคนิคอลซัพพอร์ต' : 'Technical Support',
+      desc: language === 'TH' 
+        ? 'ดูแลความพร้อมของคอมพิวเตอร์ ระบบปฏิบัติการ ซอฟต์แวร์ และอุปกรณ์ใช้งาน'
+        : 'Maintaining hardware setups, OS configurations, and user support.',
+      icon: Sparkles,
       accent: 'text-[#C28C81] border-[#E5C9C3] bg-white'
     },
     {
-      title: 'Local Relational Databases',
-      desc: 'Mapping relational database schemes using Prisma ORM. Local environment testing on XAMPP MySQL and phpMyAdmin servers.',
+      title: language === 'TH' ? 'ฐานข้อมูลและระบบเบื้องหลัง' : 'Databases & Local Systems',
+      desc: language === 'TH' 
+        ? 'ออกแบบ ตรวจสอบ และจัดการฐานข้อมูลจำลองผ่าน XAMPP และ phpMyAdmin'
+        : 'Handling database schemas and local XAMPP/MySQL environments.',
       icon: Database,
       accent: 'text-[#C28C81] border-[#E5C9C3] bg-white'
     },
     {
-      title: 'Creative UI & Digital Strategy',
-      desc: 'Applying precise UI/UX design balance, responsive styling principles, and digital marketing insights to target products.',
-      icon: Sparkles,
+      title: language === 'TH' ? 'เขียนเว็บแอปพลิเคชันช่วยเหลือ' : 'Utility Frontend Support',
+      desc: language === 'TH' 
+        ? 'พัฒนาเว็บไซต์หรือแดชบอร์ดซัพพอร์ตองค์กรด้วย React, Next.js และ Tailwind'
+        : 'Building web apps and dashboards using React, Next.js, and Tailwind CSS.',
+      icon: Code,
       accent: 'text-[#C28C81] border-[#E5C9C3] bg-white'
     }
   ];
 
   const hobbies = [
     {
-      title: 'Music & Beats',
-      description: 'Finds focus and rhythm. Keeps lo-fi tracks or indie playlists looping to boost coding productivity.',
+      title: language === 'TH' ? 'ฟังเพลงสบายๆ' : 'Music & Beats',
+      description: language === 'TH' 
+        ? 'ชอบเปิดเพลงสร้างสมาธิระหว่างเขียนโค้ดหรือดูแลระบบคอมพิวเตอร์'
+        : 'Looping cozy beats to maintain focus during complex tasks.',
       icon: Music,
       accent: 'border-[#E5C9C3] text-[#2C1E38] bg-white',
-      favourite: 'Lo-Fi Loops, Indiewave'
+      favourite: 'Lo-Fi Loops'
     },
     {
-      title: 'Movies & Sci-Fi',
-      description: 'Loves high-concept cinema and science fiction. Sparks creative inspiration for user interfaces.',
+      title: language === 'TH' ? 'ภาพยนตร์ไซไฟ' : 'Movies & Sci-Fi',
+      description: language === 'TH'
+        ? 'รับชมเรื่องราวแปลกใหม่เพื่อแรงบันดาลใจการออกแบบแอปพลิเคชัน'
+        : 'Gaining creative ideas and visual designs from science fiction.',
       icon: Film,
       accent: 'border-[#E5C9C3] text-[#2C1E38] bg-white',
-      favourite: 'Interstellar, Cyberpunk theme'
+      favourite: 'Interstellar'
     },
     {
-      title: 'Travel & Explore',
-      description: 'Stepping out to find scenic nature routes and historic villages to gather fresh perspectives.',
+      title: language === 'TH' ? 'ท่องเที่ยวธรรมชาติ' : 'Travel & Nature',
+      description: language === 'TH'
+        ? 'พักผ่อนสายตาและรับพลังงานจากธรรมชาติเพื่อเติมพลังชีวิต'
+        : 'Refreshing perspective and resetting energy in scenic trails.',
       icon: Plane,
       accent: 'border-[#E5C9C3] text-[#2C1E38] bg-white',
-      favourite: 'Nature trails, local heritage'
+      favourite: 'Nature trails'
     },
     {
-      title: 'Reading books',
-      description: 'Absorbs travel memoirs and planning insights to keep creative imagination active.',
-      icon: BookOpen,
-      accent: 'border-[#E5C9C3] text-[#2C1E38] bg-white',
-      favourite: 'Travel guides & memoirs'
-    },
-    {
-      title: 'Interactive Gaming',
-      description: 'Fascinated by layout mechanisms, core feedback loops, and interactive state triggers.',
+      title: language === 'TH' ? 'เล่นเกมพัฒนาสมอง' : 'Strategy Games',
+      description: language === 'TH'
+        ? 'ฝึกคิดตรรกะและการจัดสรรทรัพยากรผ่านวิดีโอเกมแนววางแผน'
+        : 'Analyzing strategy, logic, and resources in simulation games.',
       icon: Gamepad2,
       accent: 'border-[#E5C9C3] text-[#2C1E38] bg-white',
-      favourite: 'Strategy & simulation'
+      favourite: 'Simulation'
     }
   ];
 
@@ -82,7 +108,7 @@ export default function About() {
             className="inline-flex items-center space-x-2 text-[#C28C81] font-mono text-xs uppercase tracking-widest bg-white px-3 py-1 rounded-full border border-[#E5C9C3] shadow-sm"
           >
             <User className="w-3.5 h-3.5" />
-            <span>Profile Identity</span>
+            <span>{language === 'TH' ? 'ข้อมูลส่วนตัว' : 'Profile Identity'}</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -91,7 +117,7 @@ export default function About() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#2C1E38] tracking-tight"
           >
-            About Me
+            {language === 'TH' ? 'เกี่ยวกับฉัน' : 'About Me'}
           </motion.h2>
         </div>
 
@@ -109,11 +135,21 @@ export default function About() {
             >
               <h3 className="text-lg font-bold text-[#2C1E38] tracking-tight flex items-center gap-2">
                 <Smile className="w-5 h-5 text-[#C28C81]" />
-                Bridging Business Intelligence & Modern Web Apps
+                {language === 'TH' ? 'ความรู้คอมพิวเตอร์ x ทักษะไอทีซัพพอร์ต' : 'Business Technology & Practical Tech Support'}
               </h3>
               <p className="text-sm text-[#2C1E38]/80 leading-relaxed font-sans">
-                As a newly graduated Bachelor of Business Administration in <strong className="text-[#2C1E38] font-bold">Digital Technology</strong> from <strong className="text-[#C28C81] font-bold font-display">Santapol College</strong>, I occupy an exciting point in product creation: namely, combining digital marketing strategy and clean frontend mechanics.
+                {language === 'TH' 
+                  ? 'บัณฑิตวิทยาลัยเทคโนโลยีสันตพล รักงานด้านเทคนิค การแก้ปัญหา และพร้อมสนับสนุนระบบไอทีให้ราบรื่น' 
+                  : 'Digital Technology graduate from Santapol College. Passionate about computer diagnostics, troubleshooting, and direct user support.'}
               </p>
+              <div className="bg-[#FAF2F0] border-l-4 border-[#C28C81] p-3 rounded-r-lg shadow-xs my-2">
+                <p className="text-xs text-[#2C1E38] font-medium font-sans">
+                  <strong>{language === 'TH' ? 'เป้าหมายสูงสุด:' : 'Objective:'}</strong>{' '}
+                  {language === 'TH'
+                    ? 'มุ่งมั่นในสายงาน IT Support เพื่อช่วยดูแล อุปกรณ์คอมพิวเตอร์ ซอฟต์แวร์ และช่วยพยุงระบบของบริษัทให้ราบรื่นในวันต่อวัน'
+                    : 'Aims to enter an IT Support role to assist users, monitor server operations, and support daily workflows.'}
+                </p>
+              </div>
             </motion.div>
 
             {/* Core Pillars */}
@@ -184,16 +220,20 @@ export default function About() {
                 </div>
                 <div>
                   <h4 className="font-display font-bold text-sm text-[#2C1E38]">Boripat Kemrat</h4>
-                  <p className="text-[11px] font-mono text-[#C28C81]">@Kobayachi251 • UI/UX Dev</p>
+                  <p className="text-[11px] font-mono text-[#C28C81]">@Kobayachi251 • IT Support & Web</p>
                 </div>
               </div>
 
               <blockquote className="mt-3.5 border-l-2 border-[#C28C81] pl-3 py-1 text-[#2C1E38]/70 font-mono text-xs leading-relaxed italic">
-                "Passion drives technology, and detail delivers experience."
+                {language === 'TH' 
+                  ? '"การแก้ปัญหาอย่างละเอียด คือหัวใจของความราบรื่นในระบบไอที"'
+                  : '"Great tech support is about solving problems with focus and patience."'}
               </blockquote>
 
               <div className="mt-5">
-                <h5 className="text-[10px] font-mono uppercase tracking-widest text-[#2C1E38]/50 mb-3 block">Hobbies & Personal Life</h5>
+                <h5 className="text-[10px] font-mono uppercase tracking-widest text-[#2C1E38]/50 mb-3 block">
+                  {language === 'TH' ? 'ไลฟ์สไตล์และกิจกรรม' : 'Hobbies & Comfort Zone'}
+                </h5>
                 <div className="flex flex-col gap-2.5">
                   {hobbies.map((hobby, idx) => {
                     const Icon = hobby.icon;

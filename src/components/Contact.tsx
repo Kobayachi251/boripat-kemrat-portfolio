@@ -12,27 +12,72 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.name || !formState.email || !formState.message) {
       return;
     }
     
     setIsSubmitting(true);
-    setTimeout(() => {
+    setSubmitError(null);
+    
+    // Check if access key exists in env variables, fallback to your generated key
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'e8901fa2-f389-470a-9420-d1df0373e9a0';
+    
+    if (!accessKey) {
+      // If access key is missing in development/production, we show a mock success but warn them or ask them to configure it.
+      // To prevent breaking UI, we simulate sending and warn.
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setIsSuccess(true);
+        setSubmitError("Email simulated! To receive real emails to kobayachi199x@gmail.com, please define VITE_WEB3FORMS_ACCESS_KEY in your Vercel or local environment variables.");
+        setFormState({ name: '', email: '', subject: '', message: '' });
+      }, 1000);
+      return;
+    }
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject || `Portfolio Contact from ${formState.name}`,
+          message: formState.message,
+          from_name: formState.name
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setIsSubmitting(false);
+        setIsSuccess(true);
+        setFormState({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setIsSuccess(false), 6000);
+      } else {
+        setIsSubmitting(false);
+        setSubmitError(data.message || "Failed to send message. Please verify your Access Key.");
+      }
+    } catch (err) {
       setIsSubmitting(false);
-      setIsSuccess(true);
-      setFormState({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setIsSuccess(false), 5000);
-    }, 1200);
+      setSubmitError("A network error occurred. Please try again or contact via Direct Channels.");
+      console.error("Web3Forms submission error:", err);
+    }
   };
 
   const contactDetails = [
     {
       icon: Mail,
       label: 'Email',
-      value: 'kobayachi199x@gmail.com',
-      href: 'mailto:kobayachi199x@gmail.com'
+      value: 'boripat.kem@gmail.com',
+      href: 'mailto:boripat.kem@gmail.com'
     },
     {
       icon: Phone,
@@ -250,14 +295,30 @@ export default function Contact() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="border border-[#C28C81] bg-[#FAF2F0] text-[#2C1E38] rounded-lg p-3 flex items-center space-x-2 text-xs font-sans mt-2 shadow-sm"
+                      className="border border-[#C28C81] bg-[#FAF2F0] text-[#2C1E38] rounded-lg p-3.5 flex flex-col space-y-1 text-xs font-sans mt-2 shadow-sm"
                     >
-                      <CheckCircle className="w-4 h-4 shrink-0 text-[#C28C81]" />
-                      <div>
-                        <strong className="font-semibold block text-[11px]">Message Sent Successfully!</strong>
-                        <span className="text-[10px] text-[#2C1E38]/70">Thank you! Boripat has received your connection inquiry.</span>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 shrink-0 text-[#C28C81]" />
+                        <strong className="font-semibold text-[11px]">Message Transmitted Successfully!</strong>
                       </div>
+                      <span className="text-[10px] text-[#2C1E38]/70">Thank you! Boripat will review your connection inquiry soon.</span>
+                      {submitError && (
+                        <div className="mt-1.5 pt-1.5 border-t border-[#E5C9C3] text-[9px] text-[#C28C81] font-mono leading-relaxed">
+                          💡 {submitError}
+                        </div>
+                      )}
                     </motion.div>
+                  )}
+                  {submitError && !isSuccess && (
+                     <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="border border-red-200 bg-red-50/50 text-red-950 rounded-lg p-3.5 flex flex-col space-y-1 text-xs font-sans mt-2 shadow-sm border-l-4 border-l-red-400"
+                     >
+                        <div className="font-semibold text-xs text-red-900">Submission Configuration Alert</div>
+                        <span className="text-[10.5px] text-red-800 leading-normal">{submitError}</span>
+                     </motion.div>
                   )}
                 </AnimatePresence>
 

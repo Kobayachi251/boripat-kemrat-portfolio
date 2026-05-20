@@ -1,38 +1,60 @@
 import { motion } from 'motion/react';
 import { Briefcase, GraduationCap, MapPin, Award } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Experience() {
+  const { language } = useLanguage();
+
   const experiences = [
     {
       company: 'KRK Music Studio',
-      companySubtail: 'Music & Media Services',
-      location: 'Udon Thani, Thailand',
-      role: 'Creative / Digital Support',
-      period: 'Practical Support Training',
-      bullets: [
-        'Organized digital release schedules and media catalog directories.',
-        'Assisted graphic content design and promotional video render runs.',
-        'Coordinated visual pipelines with team designers to ensure fast, on-time delivery.',
+      companySubtail: language === 'TH' ? 'บริการด้านซาวด์และสื่อมีเดียดิจิทัล' : 'Music & Media Services',
+      location: language === 'TH' ? 'อุดรธานี, ประเทศไทย' : 'Udon Thani, Thailand',
+      role: language === 'TH' ? 'ฝ่ายบริการช่วยเหลือไอทีและสื่อมีเดีย' : 'Creative / Digital Support',
+      period: language === 'TH' ? 'ฝึกงานสหกิจศึกษา' : 'Practical Support Training',
+      bullets: language === 'TH' ? [
+        'จัดคลังไฟล์ดิจิทัล แชร์ไดรฟ์สำหรับแผนก และควบคุมดูแลความเรียบร้อยของเครื่องเดสก์ท็อปในสตูดิโอ',
+        'ลงวินโดวส์ โปรแกรมเฉพาะทาง ลงไลบรารีเสียงพร้อมใช้ และวิเคราะห์แก้ไขปัญหาคอมพิวเตอร์เบื้องต้น',
+        'ช่วยเหลือการตัดต่อกราฟิก ซ่อมแซมระบบพอร์ทโฟลเดอร์ และช่วยซัพพอร์ตเครือข่ายไร้สายขณะไลฟ์สตรีมมิ่ง',
+      ] : [
+        'Organized digital release structures, staff share drives, and monitored studio PC health.',
+        'Installed software packages, audio drivers, OS packages, and troubleshot system crashes.',
+        'Assisted visual content renders and maintained local wireless networks active during operations.',
       ],
-      skills: ['Media Coordination', 'Asset Distribution', 'Creative Workflows']
+      skills: ['Helpdesk support', 'Local OS Setup', 'File Servers', 'Digital Asset Management']
     }
   ];
 
   const educations = [
     {
-      degree: 'Bachelor of Business Administration (B.B.A.)',
-      major: 'Digital Technology',
-      institution: 'Santapol College',
-      location: 'Udon Thani, Thailand',
-      period: 'Graduating Class of 2025',
-      gpa: 'GPA: 3.14 / 4.00 (Honors Standing)',
-      bullets: [
-        'Studied software architecture, local databases, and workflow optimization.',
-        'Synthesized digital marketing skills with modern reactive client templates.',
-        'Scored highest department mark with Senior Project: Caregiver Alert System.',
+      degree: language === 'TH' ? 'ระดับปริญญาตรี บธ.บ.' : 'Bachelor of Business Administration (B.B.A.)',
+      major: language === 'TH' ? 'คอมพิวเตอร์ธุรกิจและเทคโนโลยีดิจิทัล' : 'Digital Technology & Business Computing',
+      institution: language === 'TH' ? 'วิทยาลัยเทคโนโลยีสันตพล' : 'Santapol College',
+      location: language === 'TH' ? 'อุดรธานี, ประเทศไทย' : 'Udon Thani, Thailand',
+      period: language === 'TH' ? 'จบการศึกษาปี 2568' : 'Class of 2025',
+      gpa: language === 'TH' ? 'เกรดเฉลี่ย: 3.14' : 'GPA: 3.14 / 4.00',
+      bullets: language === 'TH' ? [
+        'ศึกษาโครงสร้างคอมพิวเตอร์ ระบบปฏิบัติการทั่วไป การดูแลตารางฐานข้อมูล สตอเรจ และเครือข่ายออฟฟิศ',
+        'ทำโปรเจกต์จบ: อุปกรณ์ระบบแจ้งเตือนฉุกเฉินดูแลผู้ป่วย (Caregiver Alert IoT System)',
+        'มีความพร้อมรวดเร็วในการเรียนรู้วิธีติดตั้งสายเคเบิล ฟิกซ์ปัญหาเน็ตเวิร์ก และเรียนรู้ระบบไอทียุคใหม่',
+      ] : [
+        'Studied computer architectures, databases layouts, and office network administration concepts.',
+        'Scored highest grade on Senior Graduation Project: Caregiver Alert IoT System.',
+        'Excels at learning new device drivers, running network diagnostic commands, and supporting hardware.',
       ]
     }
   ];
+
+  const t = {
+    badge: language === 'TH' ? 'ประวัติเส้นทาง' : 'Milestones',
+    title: language === 'TH' ? 'ประวัติการทำงาน & การศึกษา' : 'Journey & History',
+    desc: language === 'TH'
+      ? 'รายละเอียดสรุปการศึกษาและกิจกรรมฝึกปฏิบัติการแก้ไขดูแลระบบ เพื่อเตรียมพร้อมให้บริการช่วยเหลือด้านเทคนิคอย่างมีประสิทธิภาพ'
+      : 'A timeline showcasing my educational highlights and internship, reflecting complete readiness for IT technical assistance.',
+    workTitle: language === 'TH' ? 'ประวัติการทำงานและฝึกอบรม' : 'Professional Experience',
+    eduTitle: language === 'TH' ? 'ข้อมูลด้านประวัติการศึกษา' : 'Education & Degree',
+    footerBadge: language === 'TH' ? 'ผ่านหลักสูตรเทคโนโลยีดิจิทัล • วิทยาลัยเทคโนโลยีสันตพล' : 'Certified Digital Technology Academic Background • Santapol College'
+  };
 
   return (
     <section id="experience" className="py-20 bg-[#FAF2F0] text-[#2C1E38] relative border-t border-[#E5C9C3]">
@@ -48,7 +70,7 @@ export default function Experience() {
             className="inline-flex items-center space-x-2 text-[#C28C81] font-mono text-xs uppercase tracking-widest bg-white px-3 py-1 rounded-full border border-[#E5C9C3] shadow-sm"
           >
             <Briefcase className="w-3.5 h-3.5" />
-            <span>Milestones</span>
+            <span>{t.badge}</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -57,7 +79,7 @@ export default function Experience() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#2C1E38] tracking-tight"
           >
-            Journey & History
+            {t.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -66,7 +88,7 @@ export default function Experience() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-3 text-[#2C1E38]/70 max-w-xl text-xs sm:text-sm font-sans leading-relaxed"
           >
-            A clear timeline of my professional journey and educational background, illustrating a solid foundation in business technologies.
+            {t.desc}
           </motion.p>
         </div>
 
@@ -80,7 +102,7 @@ export default function Experience() {
                 <Briefcase className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-[#2C1E38]">
-                Professional Experience
+                {t.workTitle}
               </h3>
             </div>
 
@@ -142,7 +164,7 @@ export default function Experience() {
                 <GraduationCap className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-[#2C1E38]">
-                Education & Degree
+                {t.eduTitle}
               </h3>
             </div>
 
@@ -201,7 +223,7 @@ export default function Experience() {
             className="inline-flex items-center space-x-2 bg-white border border-[#E5C9C3] px-4 py-2 rounded-full text-[10px] font-mono text-[#2C1E38]/70 shadow-sm"
           >
             <Award className="w-3.5 h-3.5 text-[#C28C81]" />
-            <span>B.B.A. Digital Technology Academic Credentials • Santapol College</span>
+            <span>{t.footerBadge}</span>
           </motion.div>
         </div>
 

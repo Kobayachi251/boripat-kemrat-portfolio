@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Code, Terminal } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
   activeSection: string;
@@ -10,8 +11,16 @@ interface HeaderProps {
 export default function Header({ activeSection, setActiveSection }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { language, toggleLanguage } = useLanguage();
 
-  const navLinks = [
+  const navLinks = language === 'TH' ? [
+    { name: 'หน้าแรก', href: 'home' },
+    { name: 'เกี่ยวกับฉัน', href: 'about' },
+    { name: 'ทักษะ & เทค', href: 'skills' },
+    { name: 'โปรเจกต์', href: 'projects' },
+    { name: 'ประสบการณ์', href: 'experience' },
+    { name: 'ติดต่อ', href: 'contact' },
+  ] : [
     { name: 'Home', href: 'home' },
     { name: 'About', href: 'about' },
     { name: 'Skills & Tech', href: 'skills' },
@@ -73,33 +82,52 @@ export default function Header({ activeSection, setActiveSection }: HeaderProps)
             </div>
           </motion.div>
  
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href;
-              return (
-                <button
-                  key={link.href}
-                  onClick={() => scrollToSection(link.href)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                    isActive ? 'text-[#2C1E38] font-bold' : 'text-[#2C1E38]/70 hover:text-[#2C1E38]'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      className="absolute inset-0 bg-[#D6A298]/20 border border-[#D6A298]/30 rounded-full -z-10"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          {/* Desktop Navigation & Lang Switcher */}
+          <div className="hidden md:flex items-center space-x-4">
+            <nav className="flex items-center space-x-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href;
+                return (
+                  <button
+                    key={link.href}
+                    onClick={() => scrollToSection(link.href)}
+                    className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                      isActive ? 'text-[#2C1E38] font-bold' : 'text-[#2C1E38]/70 hover:text-[#2C1E38]'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="nav-underline"
+                        className="absolute inset-0 bg-[#D6A298]/20 border border-[#D6A298]/30 rounded-full -z-10"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="h-4 w-px bg-[#E5C9C3]" />
+            <button
+              onClick={toggleLanguage}
+              className="px-3 py-1.5 text-xs font-mono font-bold border border-[#E5C9C3] rounded-full bg-white hover:bg-[#FAF2F0] text-[#2C1E38] transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-xs"
+            >
+              <span className={language === 'TH' ? 'text-[#C28C81] font-black' : 'text-[#2C1E38]/40'}>TH</span>
+              <span className="text-[#2C1E38]/20">/</span>
+              <span className={language === 'EN' ? 'text-[#C28C81] font-black' : 'text-[#2C1E38]/40'}>EN</span>
+            </button>
+          </div>
  
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile Menu & controls */}
+          <div className="md:hidden flex items-center space-x-2">
+            <button
+              onClick={toggleLanguage}
+              className="px-2.5 py-1 text-xs font-mono font-bold border border-[#E5C9C3] rounded-lg bg-white text-[#2C1E38] flex items-center gap-0.5 active:scale-95"
+            >
+              <span className={language === 'TH' ? 'text-[#C28C81] font-bold' : 'text-[#2C1E38]/40'}>TH</span>
+              <span className="text-[#2C1E38]/20">/</span>
+              <span className={language === 'EN' ? 'text-[#C28C81] font-bold' : 'text-[#2C1E38]/40'}>EN</span>
+            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md text-[#2C1E38]/80 hover:text-[#2C1E38] focus:outline-none transition-colors"
