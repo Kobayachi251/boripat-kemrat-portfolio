@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  --font-mono: var(--font-family-mono);
   
   --color-pastel-bg: #F5E6E2;
   --color-pastel-card: #FFFFFF;
@@ -12,6 +12,20 @@
   --color-pastel-accent: #C28C81;
   --color-pastel-sweet: #D6A298;
   --color-pastel-cream: #FAF2F0;
+}
+
+:root {
+  --font-family-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root, .lang-th {
+  --font-family-sans: "Kanit", ui-sans-serif, sans-serif;
+  --font-family-display: "Kanit", sans-serif;
+}
+
+.lang-en {
+  --font-family-sans: "DM Sans", ui-sans-serif, sans-serif;
+  --font-family-display: "DM Sans", sans-serif;
 }
 
 @layer base {
